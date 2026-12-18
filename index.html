@@ -6,6 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#eee5d8">
   <meta name="description" content="Galletitas navideñas de Las Galles. ¡Una Navidad más dulce!">
+
+  <!-- CONFIGURACIÓN PARA IPHONE -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Las Galles">
+  <meta name="mobile-web-app-capable" content="yes">
+
   <title>Las Galles | Galletitas navideñas</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +24,52 @@
 </head>
 
 <body>
+
+  <!-- PANTALLA DE INSTALACIÓN -->
+  <div id="install-screen">
+    <div class="install-card">
+
+      <div class="install-logo">las<span>galles.</span></div>
+
+      <div class="install-icon">🍪</div>
+
+      <h1>¡Un momento!</h1>
+
+      <p>
+        Para disfrutar de Las Galles, primero agregá nuestra tienda
+        a la pantalla de inicio de tu iPhone.
+      </p>
+
+      <!-- VIDEO TUTORIAL -->
+      <video
+        class="install-tutorial"
+        autoplay
+        muted
+        loop
+        playsinline
+        controls
+      >
+        <source src="instalar-las-galles.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este video.
+      </video>
+
+      <div class="install-steps">
+        <div>1. Tocá el botón <strong>Compartir</strong> de Safari.</div>
+        <div>2. Buscá <strong>Agregar a pantalla de inicio</strong>.</div>
+        <div>3. Tocá <strong>Agregar</strong>.</div>
+      </div>
+
+      <div class="share-example">
+        <span>Compartir</span>
+        <span class="share-arrow">↑</span>
+      </div>
+
+      <p class="install-footer">
+        Después abrí Las Galles desde el nuevo icono. 🎄
+      </p>
+
+    </div>
+  </div>
 
   <div class="announcement">
     ✳ UNA NAVIDAD MÁS DULCE · LAS GALLES ✳
@@ -40,7 +93,6 @@
 
     <!-- PORTADA -->
     <section class="hero" id="inicio">
-
       <div class="hero-copy">
         <p class="eyebrow"><span></span> EDICIÓN NAVIDEÑA</p>
 
@@ -84,7 +136,6 @@
       </div>
 
       <div class="hero-index">01 / NAVIDAD</div>
-
     </section>
 
     <!-- FRANJA DECORATIVA -->
@@ -121,7 +172,6 @@
         </div>
 
         <div class="product-details">
-
           <p class="product-kicker">ESPECIAL DE NAVIDAD</p>
 
           <h3>Galletitas navideñas</h3>
@@ -174,7 +224,6 @@
           <p class="product-footnote">
             Tu pedido se confirma por WhatsApp.
           </p>
-
         </div>
       </article>
     </section>
@@ -195,7 +244,6 @@
       <div class="order-panel">
 
         <div class="order-summary">
-
           <div class="panel-title">
             <h3>Resumen del pedido</h3>
             <span class="basket-icon">✳</span>
@@ -211,11 +259,9 @@
             <span>Total</span>
             <strong id="total">$0</strong>
           </div>
-
         </div>
 
         <div class="order-form">
-
           <label for="nombre">Tu nombre</label>
 
           <input
@@ -246,7 +292,6 @@
             role="status"
             aria-live="polite"
           ></p>
-
         </div>
       </div>
     </section>
