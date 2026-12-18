@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LasGalles</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<div class="logo">LasGalles</div>
+<nav>
+<a href="#">Inicio</a>
+<a href="#producto">Producto</a>
+<a href="#pedido">Pedido</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Galletitas de Navidad</h1>
+<p>Hechas artesanalmente con ingredientes de calidad.</p>
+<button onclick="document.getElementById('producto').scrollIntoView()">Comprar</button>
+</section>
+
+<section id="producto" class="producto">
+<img src="galleta.png" alt="Galletitas">
+<div class="info">
+<h2>Galletitas de Navidad</h2>
+<p>Deliciosas galletitas caseras decoradas especialmente para Navidad.</p>
+<h3>$250</h3>
+<label>Cantidad</label>
+<input type="number" id="cantidad" value="1" min="1">
+<button onclick="agregarCarrito()">Agregar al carrito</button>
+</div>
+</section>
+
+<section id="pedido" class="pedido">
+<h2>Tu Pedido</h2>
+<div id="carrito">No hay productos.</div>
+<h3 id="total">Total: $0</h3>
+<input type="text" id="nombre" placeholder="Tu nombre">
+<select id="pago">
+<option>Efectivo en Abitab</option>
+<option>Transferencia Bancaria</option>
+<option>QR Mercado Pago / Prex</option>
+</select>
+<button onclick="enviarWhatsApp()">Enviar pedido por WhatsApp</button>
+</section>
+
+<footer>© 2026 LasGalles</footer>
+</body>
+</html>
