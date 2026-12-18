@@ -1,35 +1,100 @@
 
 // ==========================================
-// LAS GALLES - JAVASCRIPT
+// LAS GALLES
 // ==========================================
 
-// DATOS DEL PRODUCTO
 const PRODUCT = {
   name: "Galletitas navideñas",
   price: 125
 };
 
-// NÚMERO DE WHATSAPP
 const WHATSAPP_NUMBER = "59896230840";
 
 // ==========================================
-// CONTROL DE INSTALACIÓN
+// INSTALACIÓN PWA
 // ==========================================
-
-const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
-
-const isInstalled =
-  window.matchMedia("(display-mode: standalone)").matches ||
-  navigator.standalone === true;
 
 const installScreen = document.getElementById("install-screen");
 
-if (isIOS && !isInstalled && installScreen) {
+const iosContent = document.getElementById("ios-install-content");
+const androidContent = document.getElementById("android-install-content");
+const otherContent = document.getElementById("other-install-content");
+
+const installButton = document.getElementById("install-button");
+const androidHelp = document.getElementById("android-install-help");
+
+const isIOS =
+  /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+const isAndroid = /Android/i.test(navigator.userAgent);
+
+function isAppInstalled() {
+  return (
+    window.matchMedia("(display-mode: standalone)").matches ||
+    navigator.standalone === true
+  );
+}
+
+let deferredInstallPrompt = null;
+
+function showInstallScreen() {
+  if (isAppInstalled()) {
+    installScreen.classList.remove("visible");
+    return;
+  }
+
   installScreen.classList.add("visible");
+
+  iosContent.hidden = !isIOS;
+  androidContent.hidden = !isAndroid;
+  otherContent.hidden = isIOS || isAndroid;
+}
+
+if (isIOS || isAndroid) {
+  showInstallScreen();
+}
+
+// Aviso nativo de Android
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+});
+
+installButton.addEventListener("click", async () => {
+  if (!deferredInstallPrompt) {
+    androidHelp.classList.add("show");
+    return;
+  }
+
+  deferredInstallPrompt.prompt();
+
+  const result = await deferredInstallPrompt.userChoice;
+
+  if (result.outcome === "accepted") {
+    installButton.textContent = "¡Instalando!";
+  }
+
+  deferredInstallPrompt = null;
+});
+
+window.addEventListener("appinstalled", () => {
+  installScreen.classList.remove("visible");
+});
+
+// ==========================================
+// SERVICE WORKER
+// ==========================================
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.error(error));
+  });
 }
 
 // ==========================================
-// ELEMENTOS HTML
+// CARRITO
 // ==========================================
 
 const quantityInput = document.getElementById("cantidad");
@@ -39,52 +104,40 @@ const addButton = document.getElementById("add-to-cart");
 
 const cartElement = document.getElementById("carrito");
 const totalElement = document.getElementById("total");
-const navCountElement = document.getElementById("nav-count");
+const navCount = document.getElementById("nav-count");
 
 const nameInput = document.getElementById("nombre");
 const whatsappButton = document.getElementById("whatsapp-button");
 const formMessage = document.getElementById("form-message");
 
-// ==========================================
-// CARRITO
-// ==========================================
-
 let cartQuantity = 0;
 
-// Formatear precios
 function formatPrice(price) {
   return "$" + price.toLocaleString("es-UY");
 }
 
-// Obtener cantidad válida
 function getQuantity() {
   let quantity = parseInt(quantityInput.value, 10);
 
-  if (isNaN(quantity) || quantity < 1) {
-    quantity = 1;
-  }
+  if (isNaN(quantity)) quantity = 1;
 
-  if (quantity > 99) {
-    quantity = 99;
-  }
+  quantity = Math.max(1, Math.min(99, quantity));
 
   quantityInput.value = quantity;
 
   return quantity;
 }
 
-// Actualizar carrito
 function updateCart() {
   const total = cartQuantity * PRODUCT.price;
 
   if (cartQuantity > 0) {
     cartElement.innerHTML = `
       <div class="cart-item">
-        <div class="cart-item-info">
+        <div>
           <strong>${PRODUCT.name}</strong>
-          <span>${cartQuantity} unidad(es)</span>
+          <p>${cartQuantity} unidad(es)</p>
         </div>
-
         <strong>${formatPrice(total)}</strong>
       </div>
     `;
@@ -97,69 +150,47 @@ function updateCart() {
   }
 
   totalElement.textContent = formatPrice(total);
-  navCountElement.textContent = cartQuantity;
+  navCount.textContent = cartQuantity;
 }
 
-// ==========================================
-// BOTONES DE CANTIDAD
-// ==========================================
-
 minusButton.addEventListener("click", () => {
-  let quantity = getQuantity();
-
-  if (quantity > 1) {
-    quantity--;
-  }
-
-  quantityInput.value = quantity;
+  quantityInput.value = Math.max(1, getQuantity() - 1);
 });
 
 plusButton.addEventListener("click", () => {
-  let quantity = getQuantity();
-
-  if (quantity < 99) {
-    quantity++;
-  }
-
-  quantityInput.value = quantity;
+  quantityInput.value = Math.min(99, getQuantity() + 1);
 });
 
 quantityInput.addEventListener("change", getQuantity);
 
-// ==========================================
-// AGREGAR AL CARRITO
-// ==========================================
-
 addButton.addEventListener("click", () => {
-  const quantity = getQuantity();
-
-  cartQuantity += quantity;
+  cartQuantity += getQuantity();
 
   updateCart();
 
-  const originalText = addButton.innerHTML;
+  const originalText = addButton.textContent;
 
-  addButton.innerHTML = "¡Agregado! ✓";
+  addButton.textContent = "¡Agregado! ✓";
 
   setTimeout(() => {
-    addButton.innerHTML = originalText;
+    addButton.textContent = originalText;
   }, 1300);
 });
 
 // ==========================================
-// ENVIAR PEDIDO POR WHATSAPP
+// WHATSAPP
 // ==========================================
 
 whatsappButton.addEventListener("click", () => {
   const customerName = nameInput.value.trim();
 
   if (cartQuantity <= 0) {
-    formMessage.textContent = "Primero agregá unas galletitas al pedido.";
+    formMessage.textContent = "Primero agregá galletitas.";
     return;
   }
 
   if (!customerName) {
-    formMessage.textContent = "Escribí tu nombre antes de continuar.";
+    formMessage.textContent = "Escribí tu nombre.";
     nameInput.focus();
     return;
   }
@@ -181,17 +212,12 @@ whatsappButton.addEventListener("click", () => {
     "¡Muchas gracias!"
   ].join("\n");
 
-  const whatsappURL =
+  const url =
     `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-  window.open(whatsappURL, "_blank", "noopener,noreferrer");
+  window.open(url, "_blank");
 
-  formMessage.textContent = "¡Tu pedido está preparado! Revisá WhatsApp.";
+  formMessage.textContent = "¡Pedido preparado! Revisá WhatsApp.";
 });
 
-// ==========================================
-// INICIO
-// ==========================================
-
 updateCart();
-
