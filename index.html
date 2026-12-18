@@ -1,73 +1,76 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#eee5d8">
-  <meta name="description" content="Galletitas navideñas de Las Galles. ¡Una Navidad más dulce!">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#201d19">
 
-  <!-- CONFIGURACIÓN PARA IPHONE -->
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Las Galles">
-  <meta name="mobile-web-app-capable" content="yes">
 
-  <title>Las Galles | Galletitas navideñas</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <title>Las Galles</title>
+  <script src="./app.js" defer></script>
 </head>
-
 <body>
 
-  <!-- PANTALLA DE INSTALACIÓN -->
+  <!-- INSTALACIÓN -->
   <div id="install-screen">
     <div class="install-card">
-
       <div class="install-logo">las<span>galles.</span></div>
-
       <div class="install-icon">🍪</div>
-
       <h1>¡Un momento!</h1>
 
-      <p>
-        Para disfrutar de Las Galles, primero agregá nuestra tienda
-        a la pantalla de inicio de tu iPhone.
+      <p id="install-intro">
+        Instalá nuestra aplicación para disfrutar de la tienda.
       </p>
 
-      <!-- VIDEO TUTORIAL -->
-      <video
-        class="install-tutorial"
-        autoplay
-        muted
-        loop
-        playsinline
-        controls
-      >
-        <source src="instalar-las-galles.mp4" type="video/mp4">
-        Tu navegador no puede reproducir este video.
-      </video>
+      <!-- IPHONE -->
+      <div id="ios-install-content" hidden>
+        <video class="install-tutorial" autoplay muted loop playsinline controls>
+          <source src="./instalar-las-galles.mp4" type="video/mp4">
+        </video>
 
-      <div class="install-steps">
-        <div>1. Tocá el botón <strong>Compartir</strong> de Safari.</div>
-        <div>2. Buscá <strong>Agregar a pantalla de inicio</strong>.</div>
-        <div>3. Tocá <strong>Agregar</strong>.</div>
+        <div class="install-steps">
+          <div>1. Abrí esta página en Safari.</div>
+          <div>2. Tocá el botón <strong>Compartir</strong>.</div>
+          <div>3. Elegí <strong>Agregar a pantalla de inicio</strong>.</div>
+        </div>
+
+        <p>Después abrí Las Galles desde el nuevo icono. 🎄</p>
       </div>
 
-      <div class="share-example">
-        <span>Compartir</span>
-        <span class="share-arrow">↑</span>
+      <!-- ANDROID -->
+      <div id="android-install-content" hidden>
+        <p>Instalá Las Galles en tu teléfono.</p>
+
+        <button id="install-button" class="button button-dark">
+          Instalar Las Galles ↓
+        </button>
+
+        <div id="android-install-help">
+          Si no aparece la instalación automática:
+
+          <ol>
+            <li>Tocá los tres puntos ⋮ de Chrome.</li>
+            <li>Elegí «Instalar aplicación».</li>
+            <li>Confirmá la instalación.</li>
+          </ol>
+        </div>
       </div>
 
-      <p class="install-footer">
-        Después abrí Las Galles desde el nuevo icono. 🎄
-      </p>
-
+      <!-- OTROS NAVEGADORES -->
+      <div id="other-install-content" hidden>
+        <p>Abrí Las Galles desde Safari en iPhone o Chrome en Android para instalarla.</p>
+      </div>
     </div>
   </div>
 
@@ -78,181 +81,108 @@
   <header class="site-header">
     <a class="brand" href="#inicio">las<span>galles.</span></a>
 
-    <nav aria-label="Navegación principal">
+    <nav>
       <a href="#inicio">Inicio</a>
       <a href="#producto">Galletitas</a>
-      <a href="#pedido">Mi pedido <span class="nav-count" id="nav-count">0</span></a>
+      <a href="#pedido">Mi pedido <span id="nav-count">0</span></a>
     </nav>
 
-    <a class="header-cta" href="#producto">
-      Comprar ahora <span>↗</span>
-    </a>
+    <a class="header-cta" href="#producto">Comprar ahora ↗</a>
   </header>
 
   <main>
 
-    <!-- PORTADA -->
     <section class="hero" id="inicio">
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> EDICIÓN NAVIDEÑA</p>
+      <div>
+        <p class="eyebrow">✳ EDICIÓN NAVIDEÑA</p>
 
-        <h1>
-          Una Navidad<br>
-          <em>más dulce.</em>
-        </h1>
+        <h1>Una Navidad<br><em>más dulce.</em></h1>
 
         <p class="hero-description">
           Galletitas navideñas preparadas con cariño,
-          ideales para disfrutar y compartir en estas fiestas.
+          ideales para disfrutar y compartir.
         </p>
 
         <a class="button button-dark" href="#producto">
-          Ver nuestras galletitas <span>↓</span>
+          Ver nuestras galletitas ↓
         </a>
-
-        <div class="hero-note">
-          <span class="note-star">✳</span>
-          Un pequeño gusto para una gran celebración.
-        </div>
       </div>
 
-      <div class="hero-visual">
-        <div class="hero-image-wrap">
-          <img
-            src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=1200&q=85"
-            alt="Galletitas dulces"
-          >
-        </div>
-
-        <div class="image-stamp">
-          <span>HECHAS</span>
-          <strong>♥</strong>
-          <span>CON AMOR</span>
-        </div>
-
-        <div class="visual-caption">
-          EDICIÓN ESPECIAL DE NAVIDAD
-        </div>
+      <div class="hero-image-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=1200&q=85"
+          alt="Galletitas"
+        >
       </div>
-
-      <div class="hero-index">01 / NAVIDAD</div>
     </section>
 
-    <!-- FRANJA DECORATIVA -->
     <section class="intro-strip">
       <span>EDICIÓN ESPECIAL</span>
-      <i>✳</i>
+      ✳
       <span>HECHAS CON CARIÑO</span>
-      <i>✳</i>
+      ✳
       <span>UN TOQUE NAVIDEÑO</span>
     </section>
 
-    <!-- PRODUCTO ÚNICO -->
-    <section class="product-section section" id="producto">
-
+    <!-- PRODUCTO -->
+    <section class="section" id="producto">
       <div class="section-heading">
         <div>
           <p class="eyebrow">NUESTRO PRODUCTO</p>
           <h2>Un detalle <em>delicioso.</em></h2>
         </div>
-
-        <p class="section-aside">
-          La dulzura de la Navidad, en cada galletita.
-        </p>
       </div>
 
       <article class="product-card">
-
         <div class="product-photo">
           <img
             src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=1200&q=85"
-            alt="Galletitas dulces de Las Galles"
+            alt="Galletitas navideñas"
           >
-          <span class="photo-label">EDICIÓN NAVIDEÑA</span>
         </div>
 
         <div class="product-details">
-          <p class="product-kicker">ESPECIAL DE NAVIDAD</p>
+          <p class="eyebrow">ESPECIAL DE NAVIDAD</p>
 
           <h3>Galletitas navideñas</h3>
 
           <p class="product-description">
             Deliciosas galletitas navideñas preparadas con cariño.
-            Un gustito especial para compartir en estas fiestas.
+            Un gustito especial para compartir.
           </p>
 
-          <div class="product-price">
-            $125 <small>UYU</small>
-          </div>
+          <div class="product-price">$125 <small>UYU</small></div>
 
           <div class="product-rule"></div>
 
           <label for="cantidad">Cantidad</label>
 
           <div class="quantity-row">
-            <button
-              class="qty-button"
-              id="qty-minus"
-              type="button"
-              aria-label="Restar cantidad"
-            >−</button>
-
-            <input
-              type="number"
-              id="cantidad"
-              value="1"
-              min="1"
-              max="99"
-            >
-
-            <button
-              class="qty-button"
-              id="qty-plus"
-              type="button"
-              aria-label="Sumar cantidad"
-            >+</button>
+            <button id="qty-minus" class="qty-button">−</button>
+            <input type="number" id="cantidad" value="1" min="1" max="99">
+            <button id="qty-plus" class="qty-button">+</button>
           </div>
 
-          <button
-            class="button button-dark add-button"
-            id="add-to-cart"
-            type="button"
-          >
-            Agregar al pedido <span>＋</span>
+          <button class="button button-dark" id="add-to-cart">
+            Agregar al pedido ＋
           </button>
-
-          <p class="product-footnote">
-            Tu pedido se confirma por WhatsApp.
-          </p>
         </div>
       </article>
     </section>
 
     <!-- PEDIDO -->
-    <section class="order-section section" id="pedido">
-
+    <section class="section" id="pedido">
       <div class="order-heading">
         <p class="eyebrow">TU PEDIDO</p>
-
         <h2>Algo dulce <em>te espera.</em></h2>
-
-        <p>
-          Revisá tu pedido y mandanos los detalles por WhatsApp.
-        </p>
       </div>
 
       <div class="order-panel">
-
         <div class="order-summary">
-          <div class="panel-title">
-            <h3>Resumen del pedido</h3>
-            <span class="basket-icon">✳</span>
-          </div>
+          <h3>Resumen del pedido</h3>
 
-          <div id="carrito" class="cart-content">
-            <p class="empty-cart">
-              Todavía no agregaste galletitas.
-            </p>
+          <div id="carrito">
+            <p class="empty-cart">Todavía no agregaste galletitas.</p>
           </div>
 
           <div class="total-line">
@@ -268,51 +198,24 @@
             type="text"
             id="nombre"
             placeholder="¿Cómo te llamás?"
-            autocomplete="name"
-            maxlength="60"
           >
 
-          <button
-            class="button button-dark whatsapp-button"
-            id="whatsapp-button"
-            type="button"
-          >
-            <span class="whatsapp-mark">◉</span>
-            Enviar pedido por WhatsApp
-            <span>↗</span>
+          <button class="button button-dark" id="whatsapp-button">
+            Enviar pedido por WhatsApp ↗
           </button>
 
-          <p class="privacy-note">
-            WhatsApp se abrirá con tu pedido preparado para enviar.
-          </p>
-
-          <p
-            class="form-message"
-            id="form-message"
-            role="status"
-            aria-live="polite"
-          ></p>
+          <p id="form-message"></p>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- PIE DE PÁGINA -->
   <footer>
-
-    <a class="brand footer-brand" href="#inicio">
-      las<span>galles.</span>
-    </a>
-
+    <a class="brand" href="#inicio">las<span>galles.</span></a>
     <p>Una Navidad más dulce.</p>
-
-    <span class="copyright">
-      © 2026 LAS GALLES
-    </span>
-
+    <small>© 2026 LAS GALLES</small>
   </footer>
 
 </body>
 </html>
-
