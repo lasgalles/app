@@ -1,53 +1,237 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LasGalles</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eee5d8">
+  <meta name="description" content="Galletitas artesanales hechas con cariño. Hacé tu pedido en Las Galles.">
+  <title>Las Galles | Galletitas artesanales</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
 </head>
+
 <body>
-<header>
-<div class="logo">LasGalles</div>
-<nav>
-<a href="#">Inicio</a>
-<a href="#producto">Producto</a>
-<a href="#pedido">Pedido</a>
-</nav>
-</header>
+  <div class="announcement">
+    HECHAS ARTESANALMENTE · PEDIDOS POR WHATSAPP
+  </div>
 
-<section class="hero">
-<h1>Galletitas de Navidad</h1>
-<p>Hechas artesanalmente con ingredientes de calidad.</p>
-<button onclick="document.getElementById('producto').scrollIntoView()">Comprar</button>
-</section>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Las Galles, inicio">
+      las<span>galles.</span>
+    </a>
 
-<section id="producto" class="producto">
-<img src="galleta.png" alt="Galletitas">
-<div class="info">
-<h2>Galletitas de Navidad</h2>
-<p>Deliciosas galletitas caseras decoradas especialmente para Navidad.</p>
-<h3>$250</h3>
-<label>Cantidad</label>
-<input type="number" id="cantidad" value="1" min="1">
-<button onclick="agregarCarrito()">Agregar al carrito</button>
-</div>
-</section>
+    <nav aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#producto">Nuestras galletitas</a>
+      <a href="#pedido">Tu pedido <span class="nav-count" id="nav-count">0</span></a>
+    </nav>
 
-<section id="pedido" class="pedido">
-<h2>Tu Pedido</h2>
-<div id="carrito">No hay productos.</div>
-<h3 id="total">Total: $0</h3>
-<input type="text" id="nombre" placeholder="Tu nombre">
-<select id="pago">
-<option>Efectivo en Abitab</option>
-<option>Transferencia Bancaria</option>
-<option>QR Mercado Pago / Prex</option>
-</select>
-<button onclick="enviarWhatsApp()">Enviar pedido por WhatsApp</button>
-</section>
+    <a class="header-cta" href="#producto">
+      Comprar ahora <span>↗</span>
+    </a>
+  </header>
 
-<footer>© 2026 LasGalles</footer>
+  <main>
+    <!-- PORTADA -->
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> UN MOMENTO DULCE</p>
+
+        <h1>
+          Pequeños gustos.<br>
+          <em>Grandes sonrisas.</em>
+        </h1>
+
+        <p class="hero-description">
+          Galletitas artesanales, preparadas con cariño para acompañar tus momentos favoritos.
+        </p>
+
+        <a class="button button-dark" href="#producto">
+          Descubrir las galletitas <span>↓</span>
+        </a>
+
+        <div class="hero-note">
+          <span class="note-star">✳</span>
+          Hechas con cariño, para compartir.
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-image-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=1200&q=85"
+            alt="Galletitas caseras recién horneadas">
+        </div>
+
+        <div class="image-stamp">
+          <span>FRESCAS</span>
+          <strong>&</strong>
+          <span>DELICIOSAS</span>
+        </div>
+
+        <div class="visual-caption">
+          UN CAPRICHO QUE VALE LA PENA.
+        </div>
+      </div>
+
+      <div class="hero-index">01 / ARTESANAL</div>
+    </section>
+
+    <!-- FRASE DECORATIVA -->
+    <section class="intro-strip">
+      <span>BUENOS INGREDIENTES</span>
+      <i>✳</i>
+      <span>HECHAS CON AMOR</span>
+      <i>✳</i>
+      <span>UN TOQUE CASERO</span>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section class="product-section section" id="producto">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">NUESTRO PRODUCTO</p>
+          <h2>Algo rico te <em>espera.</em></h2>
+        </div>
+
+        <p class="section-aside">
+          Una receta especial, un sabor que invita a volver por más.
+        </p>
+      </div>
+
+      <article class="product-card">
+        <div class="product-photo">
+          <img
+            src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=1200&q=85"
+            alt="Galletitas artesanales decoradas">
+
+          <span class="photo-label">HECHAS EN CASA</span>
+        </div>
+
+        <div class="product-details">
+          <p class="product-kicker">LAS FAVORITAS DE LA CASA</p>
+
+          <h3>Galletitas de Navidad</h3>
+
+          <p class="product-description">
+            Deliciosas galletitas caseras, decoradas especialmente para Navidad.
+            Ideales para regalar, compartir o darte un gustito.
+          </p>
+
+          <div class="product-price">
+            $250 <small>UYU</small>
+          </div>
+
+          <div class="product-rule"></div>
+
+          <label for="cantidad">¿Cuántas querés?</label>
+
+          <div class="quantity-row">
+            <button class="qty-button" id="qty-minus" type="button">−</button>
+
+            <input
+              type="number"
+              id="cantidad"
+              value="1"
+              min="1"
+              max="99"
+              inputmode="numeric">
+
+            <button class="qty-button" id="qty-plus" type="button">+</button>
+          </div>
+
+          <button class="button button-dark add-button" id="add-to-cart" type="button">
+            Agregar al pedido <span>＋</span>
+          </button>
+
+          <p class="product-footnote">
+            El pedido se confirma por WhatsApp.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- CARRITO Y PEDIDO -->
+    <section class="order-section section" id="pedido">
+      <div class="order-heading">
+        <p class="eyebrow">UN ÚLTIMO PASO</p>
+
+        <h2>Tu pedido, <em>a tu manera.</em></h2>
+
+        <p>
+          Revisá tu pedido y completá tus datos.
+          Te lo enviamos directo a WhatsApp.
+        </p>
+      </div>
+
+      <div class="order-panel">
+        <div class="order-summary">
+          <div class="panel-title">
+            <h3>Resumen del pedido</h3>
+            <span class="basket-icon">✳</span>
+          </div>
+
+          <div id="carrito" class="cart-content">
+            <p class="empty-cart">
+              Todavía no agregaste galletitas.
+            </p>
+          </div>
+
+          <div class="total-line">
+            <span>Total</span>
+            <strong id="total">$0</strong>
+          </div>
+        </div>
+
+        <div class="order-form">
+          <label for="nombre">Tu nombre</label>
+
+          <input
+            type="text"
+            id="nombre"
+            placeholder="¿Cómo te llamás?"
+            autocomplete="name"
+            maxlength="60">
+
+          <label for="pago">Forma de pago preferida</label>
+
+          <select id="pago">
+            <option value="Efectivo en Abitab">Efectivo en Abitab</option>
+            <option value="Transferencia bancaria">Transferencia bancaria</option>
+            <option value="QR Mercado Pago / Prex">QR Mercado Pago / Prex</option>
+          </select>
+
+          <button class="button button-dark whatsapp-button" id="whatsapp-button" type="button">
+            <span class="whatsapp-mark">◉</span>
+            Enviar pedido por WhatsApp
+            <span>↗</span>
+          </button>
+
+          <p class="privacy-note">
+            Se abrirá WhatsApp con el detalle listo para enviar.
+            No se realiza ningún pago en esta página.
+          </p>
+
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#">
+      las<span>galles.</span>
+    </a>
+
+    <p>Un poquito de dulzura en tu día.</p>
+
+    <span class="copyright">© 2026 LAS GALLES</span>
+  </footer>
 </body>
 </html>
